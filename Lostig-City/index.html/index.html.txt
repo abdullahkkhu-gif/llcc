@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lostig City | FiveM Server</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+    <div class="loader-content">
+        <img src="logo.png" alt="Lostig City" class="loader-logo" onerror="this.style.display='none'">
+        <div class="loader-text">LOSTIG CITY</div>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+</div>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <img src="logo.png" alt="Lostig City" onerror="this.outerHTML='<div class=\'text-logo\'>LC</div>'">
+            <span>LOSTIG CITY</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" onclick="showSection('home')">الرئيسية</a>
+            <a href="#server" onclick="showSection('server')">السيرفر</a>
+            <a href="#store" onclick="showSection('store')">المتجر</a>
+            <a href="#news" onclick="showSection('news')">الأخبار</a>
+            <a href="#updates" onclick="showSection('updates')">التحديثات</a>
+            <a href="#rules" onclick="showSection('rules')">القوانين</a>
+            <a href="https://discord.gg/llo" target="_blank" class="discord-btn">
+                <i class="fab fa-discord"></i> ديسكورد
+            </a>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- ============ HOME SECTION ============ -->
+<section id="home" class="section active">
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🎮 FiveM SERVER</div>
+            <h1 class="hero-title">
+                <span class="gradient-text">LOSTIG</span>
+                <span class="white-text">CITY</span>
+            </h1>
+            <p class="hero-sub">تجربة رول بلاي لا مثيل لها في عالم GTA V</p>
+            <div class="server-status-card" id="homeStatusCard">
+                <div class="status-indicator" id="homeStatusDot"></div>
+                <span id="homeStatusText">جاري التحقق...</span>
+                <span class="status-players" id="homeStatusPlayers"></span>
+            </div>
+            <div class="hero-btns">
+                <button class="btn-primary" onclick="copyIP()">
+                    <i class="fas fa-copy"></i> نسخ الآي بي
+                </button>
+                <button class="btn-secondary" onclick="showSection('store')">
+                    <i class="fas fa-shopping-cart"></i> المتجر
+                </button>
+                <a href="https://discord.gg/llo" target="_blank" class="btn-discord">
+                    <i class="fab fa-discord"></i> انضم للديسكورد
+                </a>
+            </div>
+            <div class="ip-box" id="ipBox">
+                <span id="serverIP">connect.lostingcity.com</span>
+                <button onclick="copyIP()" title="نسخ"><i class="fas fa-copy"></i></button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-glow"></div>
+            <img src="hero.png" alt="Lostig City" onerror="this.style.display='none'">
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-section">
+        <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <div class="stat-num" data-target="500">0</div>
+            <div class="stat-label">لاعب مسجل</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-calendar"></i>
+            <div class="stat-num" data-target="2">0</div>
+            <div class="stat-label">سنة خبرة</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-star"></i>
+            <div class="stat-num" data-target="98">0</div>
+            <div class="stat-label">% رضا العملاء</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-shield-alt"></i>
+            <div class="stat-num" data-target="24">0</div>
+            <div class="stat-label">ساعة دعم</div>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="features-section">
+        <h2 class="section-title">مميزات <span class="gradient-text">السيرفر</span></h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-car"></i></div>
+                <h3>سيارات حصرية</h3>
+                <p>أكثر من 500 سيارة مخصصة وحصرية</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-home"></i></div>
+                <h3>عقارات واسعة</h3>
+                <p>شراء وبيع العقارات بنظام متطور</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+                <h3>وظائف متنوعة</h3>
+                <p>أكثر من 30 وظيفة قابلة للتطوير</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>إدارة محترفة</h3>
+                <p>فريق إدارة متخصص على مدار الساعة</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-code"></i></div>
+                <h3>سكريبتات حصرية</h3>
+                <p>سكريبتات مطورة خصيصاً للسيرفر</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-crown"></i></div>
+                <h3>مجتمع مميز</h3>
+                <p>مجتمع عربي راقي ومحترم</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SERVER SECTION ============ -->
+<section id="server" class="section">
+    <div class="section-container">
+        <h2 class="section-title">معلومات <span class="gradient-text">السيرفر</span></h2>
+        
+        <!-- Server Status Big Card -->
+        <div class="server-main-card">
+            <div class="server-info-grid">
+                <div class="server-info-item">
+                    <div class="server-logo-big">
+                        <img src="logo.png" alt="Lostig City" onerror="this.outerHTML='<div class=\'logo-placeholder\'>LC</div>'">
+                    </div>
+                    <h2>Lostig City</h2>
+                    <p>أفضل سيرفر رول بلاي عربي</p>
+                    <div class="server-status-big" id="serverStatusBig">
+                        <div class="status-dot" id="statusDotBig"></div>
+                        <span id="statusTextBig">جاري التحقق...</span>
+                    </div>
+                </div>
+                <div class="server-details">
+                    <div class="detail-row">
+                        <span class="detail-label"><i class="fas fa-network-wired"></i> الآي بي</span>
+                        <div class="detail-val-group">
+                            <span id="displayIP" class="detail-value">connect.lostingcity.com</span>
+                            <button class="copy-btn" onclick="copyIP()"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label"><i class="fas fa-users"></i> اللاعبون</span>
+                        <span class="detail-value" id="playerCount">جاري التحقق...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label"><i class="fas fa-server"></i> الإطار</span>
+                        <span class="detail-value">FiveM</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label"><i class="fas fa-globe"></i> المنطقة</span>
+                        <span class="detail-value">السعودية 🇸🇦</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label"><i class="fab fa-discord"></i> ديسكورد</span>
+                        <a href="https://discord.gg/llo" target="_blank" class="detail-value discord-link">discord.gg/llo</a>
+                    </div>
+                    <div class="ip-check-section">
+                        <input type="text" id="customIPInput" placeholder="أدخل الآي بي للتحقق" class="ip-input">
+                        <button class="btn-primary" onclick="checkCustomIP()">
+                            <i class="fas fa-search"></i> تحقق
+                        </button>
+                    </div>
+                    <div id="ipCheckResult" class="ip-check-result"></div>
+                    <button class="btn-primary full-width" onclick="copyIP()">
+                        <i class="fas fa-play"></i> انضم الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- How to Join -->
+        <div class="how-to-join">
+            <h3 class="section-title">كيف <span class="gradient-text">تنضم؟</span></h3>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <i class="fas fa-download"></i>
+                    <h4>حمل FiveM</h4>
+                    <p>قم بتحميل برنامج FiveM من الموقع الرسمي</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <i class="fab fa-discord"></i>
+                    <h4>انضم للديسكورد</h4>
+                    <p>انضم لسيرفر الديسكورد الخاص بنا</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <i class="fas fa-copy"></i>
+                    <h4>انسخ الآي بي</h4>
+                    <p>انسخ الآي بي واتصل بالسيرفر</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <i class="fas fa-gamepad"></i>
+                    <h4>العب واستمتع</h4>
+                    <p>ابدأ رحلتك في Lostig City</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ STORE SECTION ============ -->
+<section id="store" class="section">
+    <div class="section-container">
+        <h2 class="section-title">متجر <span class="gradient-text">Lostig City</span></h2>
+        
+        <!-- Store Header -->
+        <div class="store-header">
+            <div class="search-group">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchProducts" placeholder="ابحث عن منتج..." oninput="filterProducts()">
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterByCategory('all', this)">الكل</button>
+                <button class="filter-tab" onclick="filterByCategory('vip', this)">VIP</button>
+                <button class="filter-tab" onclick="filterByCategory('cars', this)">سيارات</button>
+                <button class="filter-tab" onclick="filterByCategory('weapons', this)">أسلحة</button>
+                <button class="filter-tab" onclick="filterByCategory('items', this)">أيتمات</button>
+                <button class="filter-tab" onclick="filterByCategory('money', this)">مال</button>
+            </div>
+        </div>
+
+        <!-- Discount Code -->
+        <div class="discount-section">
+            <div class="discount-card">
+                <i class="fas fa-tag"></i>
+                <span>هل لديك كود خصم؟</span>
+                <div class="discount-input-group">
+                    <input type="text" id="discountCode" placeholder="أدخل كود الخصم">
+                    <button onclick="applyDiscount()">تطبيق</button>
+                </div>
+                <span id="discountResult" class="discount-result"></span>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <div class="empty-store">
+                <i class="fas fa-box-open"></i>
+                <p>لا توجد منتجات حالياً</p>
+                <span>سيتم إضافة المنتجات قريباً</span>
+            </div>
+        </div>
+
+        <!-- Cart -->
+        <div class="cart-section" id="cartSection" style="display:none">
+            <h3><i class="fas fa-shopping-cart"></i> سلة التسوق</h3>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <span>المجموع:</span>
+                <span id="cartTotal">0 ريال</span>
+            </div>
+            <div id="discountDisplay" style="display:none" class="discount-display">
+                <span>الخصم:</span>
+                <span id="discountAmount"></span>
+            </div>
+            <div id="finalTotal" class="final-total" style="display:none">
+                <span>الإجمالي بعد الخصم:</span>
+                <span id="finalTotalAmount"></span>
+            </div>
+            <button class="btn-primary full-width" onclick="openCheckout()">
+                <i class="fas fa-credit-card"></i> إتمام الشراء
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ============ NEWS SECTION ============ -->
+<section id="news" class="section">
+    <div class="section-container">
+        <h2 class="section-title">أخبار <span class="gradient-text">السيرفر</span></h2>
+        <div class="news-grid" id="newsGrid">
+            <div class="empty-section">
+                <i class="fas fa-newspaper"></i>
+                <p>لا توجد أخبار حالياً</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ UPDATES SECTION ============ -->
+<section id="updates" class="section">
+    <div class="section-container">
+        <h2 class="section-title">تحديثات <span class="gradient-text">السيرفر</span></h2>
+        <div class="timeline" id="updatesTimeline">
+            <div class="empty-section">
+                <i class="fas fa-sync"></i>
+                <p>لا توجد تحديثات حالياً</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ RULES SECTION ============ -->
+<section id="rules" class="section">
+    <div class="section-container">
+        <h2 class="section-title">قوانين <span class="gradient-text">السيرفر</span></h2>
+        <div class="rules-intro">
+            <i class="fas fa-gavel"></i>
+            <p>يجب على جميع اللاعبين الالتزام بالقوانين التالية</p>
+        </div>
+        <div class="rules-grid" id="rulesGrid">
+            <div class="empty-section">
+                <i class="fas fa-scroll"></i>
+                <p>لا توجد قوانين حالياً</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div id="checkoutModal" class="modal-overlay" style="display:none">
+    <div class="modal-box checkout-modal">
+        <button class="modal-close" onclick="closeModal('checkoutModal')"><i class="fas fa-times"></i></button>
+        <div class="modal-header">
+            <img src="logo.png" alt="LC" class="modal-logo" onerror="this.style.display='none'">
+            <h2>إتمام الطلب</h2>
+        </div>
+        
+        <!-- Step 1: Customer Info -->
+        <div id="checkoutStep1" class="checkout-step">
+            <h3><i class="fas fa-user"></i> بيانات العميل</h3>
+            <div class="form-group">
+                <label>الاسم / اليوزر في الديسكورد <span class="required">*</span></label>
+                <input type="text" id="customerName" placeholder="مثال: Ahmed#1234">
+            </div>
+            <div class="order-summary">
+                <h4>ملخص الطلب</h4>
+                <div id="orderSummaryItems"></div>
+                <div class="order-total-row">
+                    <span>الإجمالي:</span>
+                    <span id="orderTotalDisplay"></span>
+                </div>
+            </div>
+            <button class="btn-primary full-width" onclick="proceedToPayment()">
+                <i class="fas fa-arrow-left"></i> التالي - الدفع
+            </button>
+        </div>
+
+        <!-- Step 2: Payment -->
+        <div id="checkoutStep2" class="checkout-step" style="display:none">
+            <h3><i class="fas fa-credit-card"></i> طريقة الدفع</h3>
+            <div class="payment-methods">
+                <div class="payment-method" onclick="selectPayment('applepay')">
+                    <i class="fab fa-apple"></i>
+                    <span>Apple Pay</span>
+                    <div class="payment-check"><i class="fas fa-check"></i></div>
+                </div>
+                <div class="payment-method" onclick="selectPayment('card')">
+                    <i class="fas fa-credit-card"></i>
+                    <span>بطاقة بنكية</span>
+                    <div class="payment-check"><i class="fas fa-check"></i></div>
+                </div>
+                <div class="payment-method" onclick="selectPayment('transfer')">
+                    <i class="fas fa-university"></i>
+                    <span>تحويل بنكي (آيبان)</span>
+                    <div class="payment-check"><i class="fas fa-check"></i></div>
+                </div>
+            </div>
+
+            <!-- Apple Pay -->
+            <div id="applePaySection" class="payment-section" style="display:none">
+                <div class="apple-pay-btn" onclick="processApplePay()">
+                    <i class="fab fa-apple"></i> Pay
+                </div>
+                <p class="payment-note">سيتم تحويلك لصفحة Apple Pay الآمنة</p>
+            </div>
+
+            <!-- Card -->
+            <div id="cardSection" class="payment-section" style="display:none">
+                <div class="form-group">
+                    <label>رقم البطاقة</label>
+                    <input type="text" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" oninput="formatCard(this)">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>تاريخ الانتهاء</label>
+                        <input type="text" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" placeholder="XXX" maxlength="3">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>اسم حامل البطاقة</label>
+                    <input type="text" placeholder="الاسم كما في البطاقة">
+                </div>
+            </div>
+
+            <!-- Transfer -->
+            <div id="transferSection" class="payment-section" style="display:none">
+                <div class="iban-card">
+                    <div class="iban-label">رقم الآيبان</div>
+                    <div class="iban-number" id="ibanDisplay">SA00 0000 0000 0000 0000 0000</div>
+                    <button class="copy-btn" onclick="copyIBAN()"><i class="fas fa-copy"></i> نسخ</button>
+                    <p class="iban-note">بعد التحويل أرسل صورة التحويل في الديسكورد</p>
+                </div>
+            </div>
+
+            <button class="btn-primary full-width" onclick="confirmPayment()" style="margin-top:20px">
+                <i class="fas fa-lock"></i> تأكيد الدفع
+            </button>
+        </div>
+
+        <!-- Step 3: Success -->
+        <div id="checkoutStep3" class="checkout-step" style="display:none">
+            <div class="success-animation">
+                <div class="success-circle">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2>تم الطلب بنجاح! 🎉</h2>
+                <div class="order-details-card">
+                    <div class="order-detail-row">
+                        <span>رقم الطلب:</span>
+                        <span id="orderNumber" class="highlight"></span>
+                    </div>
+                    <div class="order-detail-row">
+                        <span>الاسم:</span>
+                        <span id="orderCustomerName" class="highlight"></span>
+                    </div>
+                    <div class="order-detail-row">
+                        <span>المبلغ:</span>
+                        <span id="orderAmount" class="highlight"></span>
+                    </div>
+                </div>
+                <p class="success-note">تواصل معنا في الديسكورد برقم الطلب للحصول على منتجك</p>
+                <a href="https://discord.gg/llo" target="_blank" class="btn-discord">
+                    <i class="fab fa-discord"></i> انضم للديسكورد
+                </a>
+                <button class="btn-secondary" onclick="closeModal('checkoutModal'); resetCart()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ LOGIN MODAL ============ -->
+<div id="loginModal" class="modal-overlay" style="display:none">
+    <div class="modal-box login-modal">
+        <div class="modal-header">
+            <img src="logo.png" alt="LC" class="modal-logo" onerror="this.style.display='none'">
+            <h2>تسجيل الدخول</h2>
+            <p>Lostig City Admin Panel</p>
+        </div>
+        <div class="login-tabs">
+            <button class="login-tab active" onclick="switchLoginTab('programming')">إدارة البرمجة</button>
+            <button class="login-tab" onclick="switchLoginTab('admin')">إدارة</button>
+        </div>
+        <div class="form-group">
+            <label>كلمة المرور</label>
+            <div class="password-group">
+                <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" onkeypress="if(event.key==='Enter')doLogin()">
+                <button type="button" onclick="togglePass('loginPassword')"><i class="fas fa-eye"></i></button>
+            </div>
+        </div>
+        <div id="loginError" class="error-msg" style="display:none">
+            <i class="fas fa-exclamation-circle"></i> كلمة المرور غير صحيحة
+        </div>
+        <button class="btn-primary full-width" onclick="doLogin()">
+            <i class="fas fa-sign-in-alt"></i> دخول
+        </button>
+        <div class="discord-login">
+            <p>أو</p>
+            <a href="https://discord.gg/llo" target="_blank" class="btn-discord full-width">
+                <i class="fab fa-discord"></i> ربط الديسكورد
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ============ ADMIN PANEL ============ -->
+<div id="adminPanel" class="modal-overlay" style="display:none">
+    <div class="modal-box admin-modal">
+        <div class="admin-header">
+            <div class="admin-title">
+                <img src="logo.png" alt="LC" onerror="this.style.display='none'">
+                <div>
+                    <h2 id="adminPanelTitle">لوحة التحكم</h2>
+                    <span id="adminRoleLabel">Lostig City</span>
+                </div>
+            </div>
+            <button class="modal-close" onclick="closeModal('adminPanel')"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="admin-tabs" id="adminTabs">
+            <!-- Tabs injected by JS based on role -->
+        </div>
+
+        <!-- Server Settings Tab -->
+        <div id="tab-server" class="admin-tab-content">
+            <h3>⚙️ إعدادات السيرفر</h3>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label>اسم السيرفر</label>
+                    <input type="text" id="setting-serverName" value="Lostig City">
+                </div>
+                <div class="setting-item">
+                    <label>آي بي السيرفر</label>
+                    <input type="text" id="setting-serverIP" value="connect.lostingcity.com">
+                </div>
+                <div class="setting-item">
+                    <label>رابط الديسكورد</label>
+                    <input type="text" id="setting-discordLink" value="https://discord.gg/llo">
+                </div>
+                <div class="setting-item">
+                    <label>الوصف</label>
+                    <textarea id="setting-serverDesc">أفضل سيرفر رول بلاي عربي</textarea>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> حفظ الإعدادات</button>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="tab-products" class="admin-tab-content" style="display:none">
+            <h3>📦 إدارة المنتجات</h3>
+            <button class="btn-primary" onclick="showAddProduct()"><i class="fas fa-plus"></i> إضافة منتج</button>
+            <div id="addProductForm" class="add-form" style="display:none">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>اسم المنتج *</label>
+                        <input type="text" id="prod-name" placeholder="اسم المنتج">
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (ريال) *</label>
+                        <input type="number" id="prod-price" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label>التصنيف *</label>
+                        <select id="prod-category">
+                            <option value="vip">VIP</option>
+                            <option value="cars">سيارات</option>
+                            <option value="weapons">أسلحة</option>
+                            <option value="items">أيتمات</option>
+                            <option value="money">مال</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <textarea id="prod-desc" placeholder="وصف المنتج"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>رابط الصورة</label>
+                        <input type="text" id="prod-img" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label>رفع صورة</label>
+                        <input type="file" id="prod-img-file" accept="image/*" onchange="previewProductImage(this)">
+                        <img id="prod-img-preview" style="display:none;max-width:100%;margin-top:8px;border-radius:8px;">
+                    </div>
+                    <div class="form-group">
+                        <label>الكمية المتاحة (-1 = غير محدود)</label>
+                        <input type="number" id="prod-stock" value="-1">
+                    </div>
+                    <div class="form-group">
+                        <label>منتج مميز؟</label>
+                        <select id="prod-featured">
+                            <option value="false">لا</option>
+                            <option value="true">نعم</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="addProduct()"><i class="fas fa-plus"></i> إضافة</button>
+                <button class="btn-secondary" onclick="document.getElementById('addProductForm').style.display='none'">إلغاء</button>
+            </div>
+            <div id="productsList" class="items-list"></div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="tab-orders" class="admin-tab-content" style="display:none">
+            <h3>📋 الطلبات</h3>
+            <div id="ordersList" class="items-list"></div>
+        </div>
+
+        <!-- News Tab -->
+        <div id="tab-news" class="admin-tab-content" style="display:none">
+            <h3>📰 الأخبار</h3>
+            <button class="btn-primary" onclick="showAddNews()"><i class="fas fa-plus"></i> إضافة خبر</button>
+            <div id="addNewsForm" class="add-form" style="display:none">
+                <div class="form-group">
+                    <label>عنوان الخبر *</label>
+                    <input type="text" id="news-title" placeholder="عنوان الخبر">
+                </div>
+                <div class="form-group">
+                    <label>محتوى الخبر *</label>
+                    <textarea id="news-content" placeholder="محتوى الخبر" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>نوع الخبر</label>
+                    <select id="news-type">
+                        <option value="info">معلومة</option>
+                        <option value="warning">تحذير</option>
+                        <option value="success">إيجابي</option>
+                        <option value="important">مهم</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>رابط صورة (اختياري)</label>
+                    <input type="text" id="news-img" placeholder="https://...">
+                </div>
+                <button class="btn-primary" onclick="addNews()"><i class="fas fa-plus"></i> نشر</button>
+                <button class="btn-secondary" onclick="document.getElementById('addNewsForm').style.display='none'">إلغاء</button>
+            </div>
+            <div id="newsList" class="items-list"></div>
+        </div>
+
+        <!-- Updates Tab -->
+        <div id="tab-updates" class="admin-tab-content" style="display:none">
+            <h3>🔄 التحديثات</h3>
+            <button class="btn-primary" onclick="showAddUpdate()"><i class="fas fa-plus"></i> إضافة تحديث</button>
+            <div id="addUpdateForm" class="add-form" style="display:none">
+                <div class="form-group">
+                    <label>عنوان التحديث *</label>
+                    <input type="text" id="update-title" placeholder="عنوان التحديث">
+                </div>
+                <div class="form-group">
+                    <label>رقم الإصدار</label>
+                    <input type="text" id="update-version" placeholder="v1.0.0">
+                </div>
+                <div class="form-group">
+                    <label>وصف التحديث *</label>
+                    <textarea id="update-content" placeholder="ما الذي تغير؟" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>نوع التحديث</label>
+                    <select id="update-type">
+                        <option value="major">رئيسي</option>
+                        <option value="minor">ثانوي</option>
+                        <option value="fix">إصلاح</option>
+                        <option value="hotfix">طارئ</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="addUpdate()"><i class="fas fa-plus"></i> نشر</button>
+                <button class="btn-secondary" onclick="document.getElementById('addUpdateForm').style.display='none'">إلغاء</button>
+            </div>
+            <div id="updatesList" class="items-list"></div>
+        </div>
+
+        <!-- Rules Tab -->
+        <div id="tab-rules" class="admin-tab-content" style="display:none">
+            <h3>📜 القوانين</h3>
+            <button class="btn-primary" onclick="showAddRule()"><i class="fas fa-plus"></i> إضافة قانون</button>
+            <div id="addRuleForm" class="add-form" style="display:none">
+                <div class="form-group">
+                    <label>عنوان القانون *</label>
+                    <input type="text" id="rule-title" placeholder="عنوان القانون">
+                </div>
+                <div class="form-group">
+                    <label>وصف القانون *</label>
+                    <textarea id="rule-content" placeholder="تفاصيل القانون" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>التصنيف</label>
+                    <input type="text" id="rule-category" placeholder="مثال: قوانين عامة">
+                </div>
+                <div class="form-group">
+                    <label>العقوبة</label>
+                    <input type="text" id="rule-punishment" placeholder="مثال: بان دائم">
+                </div>
+                <button class="btn-primary" onclick="addRule()"><i class="fas fa-plus"></i> إضافة</button>
+                <button class="btn-secondary" onclick="document.getElementById('addRuleForm').style.display='none'">إلغاء</button>
+            </div>
+            <div id="rulesList" class="items-list"></div>
+        </div>
+
+        <!-- Discounts Tab -->
+        <div id="tab-discounts" class="admin-tab-content" style="display:none">
+            <h3>🏷️ أكواد الخصم</h3>
+            <div class="add-form" style="display:block">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>الكود *</label>
+                        <input type="text" id="disc-code" placeholder="LOSTIG20">
+                    </div>
+                    <div class="form-group">
+                        <label>نسبة الخصم % *</label>
+                        <input type="number" id="disc-percent" placeholder="20" min="1" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label>الحد الأقصى للاستخدام</label>
+                        <input type="number" id="disc-limit" placeholder="-1 = غير محدود" value="-1">
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ الانتهاء (اختياري)</label>
+                        <input type="date" id="disc-expiry">
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="addDiscountCode()"><i class="fas fa-plus"></i> إنشاء كود</button>
+            </div>
+            <div id="discountsList" class="items-list"></div>
+        </div>
+
+        <!-- Discord Tab -->
+        <div id="tab-discord" class="admin-tab-content" style="display:none">
+            <h3>💬 إعدادات الديسكورد</h3>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label>رابط الديسكورد</label>
+                    <input type="text" id="setting-discord" value="https://discord.gg/llo">
+                </div>
+                <div class="setting-item">
+                    <label>Discord Webhook (للإشعارات)</label>
+                    <input type="text" id="setting-webhook" placeholder="https://discord.com/api/webhooks/...">
+                </div>
+            </div>
+            <button class="btn-primary" onclick="saveDiscordSettings()"><i class="fas fa-save"></i> حفظ</button>
+        </div>
+
+        <!-- Payment Tab -->
+        <div id="tab-payment" class="admin-tab-content" style="display:none">
+            <h3>💳 إعدادات الدفع</h3>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label>رقم الآيبان (IBAN)</label>
+                    <input type="text" id="setting-iban" placeholder="SA00 0000 0000 0000 0000 0000">
+                </div>
+                <div class="setting-item">
+                    <label>اسم صاحب الحساب</label>
+                    <input type="text" id="setting-accountName" placeholder="الاسم">
+                </div>
+                <div class="setting-item">
+                    <label>Apple Pay Merchant ID</label>
+                    <input type="text" id="setting-applePayId" placeholder="merchant.com.lostingcity">
+                </div>
+                <div class="setting-item">
+                    <label>تفعيل Apple Pay</label>
+                    <select id="setting-applePayEnabled">
+                        <option value="true">مفعل</option>
+                        <option value="false">معطل</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>تفعيل التحويل البنكي</label>
+                    <select id="setting-transferEnabled">
+                        <option value="true">مفعل</option>
+                        <option value="false">معطل</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="savePaymentSettings()"><i class="fas fa-save"></i> حفظ</button>
+        </div>
+
+        <!-- Passwords Tab (Programming Only) -->
+        <div id="tab-passwords" class="admin-tab-content" style="display:none">
+            <h3>🔐 إدارة كلمات المرور</h3>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label>كلمة مرور إدارة البرمجة</label>
+                    <div class="password-group">
+                        <input type="password" id="new-prog-pass" placeholder="كلمة المرور الجديدة">
+                        <button type="button" onclick="togglePass('new-prog-pass')"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label>كلمة مرور الإدارة</label>
+                    <div class="password-group">
+                        <input type="password" id="new-admin-pass" placeholder="كلمة المرور الجديدة">
+                        <button type="button" onclick="togglePass('new-admin-pass')"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="updatePasswords()"><i class="fas fa-save"></i> تحديث كلمات المرور</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- ADMIN BUTTON -->
+<button class="admin-float-btn" onclick="openLogin()" title="لوحة التحكم">
+    <i class="fas fa-cog"></i>
+</button>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <img src="logo.png" alt="Lostig City" onerror="this.style.display='none'">
+            <h3>LOSTIG CITY</h3>
+            <p>أفضل سيرفر رول بلاي عربي</p>
+        </div>
+        <div class="footer-links">
+            <h4>روابط سريعة</h4>
+            <a href="#" onclick="showSection('server')">السيرفر</a>
+            <a href="#" onclick="showSection('store')">المتجر</a>
+            <a href="#" onclick="showSection('news')">الأخبار</a>
+            <a href="#" onclick="showSection('rules')">القوانين</a>
+        </div>
+        <div class="footer-social">
+            <h4>تواصل معنا</h4>
+            <a href="https://discord.gg/llo" target="_blank" class="social-btn discord">
+                <i class="fab fa-discord"></i> ديسكورد
+            </a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 Lostig City. جميع الحقوق محفوظة</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
